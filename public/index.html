@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sistema de Controle de Atendimento</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">SA</div>
+    <div>
+      <h1>Sistema de Controle de Atendimento</h1>
+      <p class="lead">Filas de atendimento SP / SG / SE</p>
+
+    </div>
+    <div class="buttons" style="margin-right: auto; ">
+      <button class="logout" onclick="logout()">Sair</button>
+    </div>
+
+  </header>
+
+  <main>
+    <section class="card emit">
+      <h2>Emitir Senha</h2>
+      <div class="buttons">
+        <button class="sp" onclick="emitir('SP')">SP — Prioritária</button>
+        <button class="sg" onclick="emitir('SG')">SG — Geral</button>
+        <button class="se" onclick="emitir('SE')">SE — Exames</button>
+      </div>
+      <div id="emitResult" class="result"></div>
+    </section>
+
+    <section class="card fila">
+      <h2>Fila Atual</h2>
+      <ul id="fila"></ul>
+    </section>
+
+    <section class="card chamar">
+      <h2>Atendimento</h2>
+      <input id="guiche" placeholder="Digite o guichê (ex: G1)" />
+      <button class="next" onclick="chamar()">Chamar Próxima</button>
+      <div id="callResult" class="result"></div>
+    </section>
+
+    <section class="card ultimas">
+      <h2>Últimas Chamadas</h2>
+      <ul id="ultimas"></ul>
+      <button onclick="refreshLast5()" class="small">Atualizar</button>
+    </section>
+
+    <section class="card reports">
+      <h2>Relatórios</h2>
+      <div>
+        <label>Data diária: <input type="date" id="reportDate" /></label>
+        <button onclick="getDaily()">Gerar diário</button>
+      </div>
+      <div style="margin-top:10px;">
+        <label>Ano: <input type="number" id="repYear" /></label>
+        <label>Mês: <input type="number" id="repMonth" /></label>
+        <button onclick="getMonthly()">Gerar mensal</button>
+      </div>
+      <pre id="reportOut" class="reportOut"></pre>
+    </section>
+  </main>
+
+  <footer>
+    <p>Sistema de atendimento — desenvolvido para trabalho acadêmico</p>
+  </footer>
+
+<script src="/script.js"></script>
+
+<script>
+
+    const token = localStorage.getItem("token");
+
+    if(token == null){
+      window.location.href = "login.html";
+
+    }
+  
+    function logout(){
+      localStorage.removeItem("token");
+      window.location.href = "login.html";
+    }
+
+    
+</script>
+</body>
+</html>

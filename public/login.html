@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Login - Sistema de Atendimento</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.login-container{
+    max-width:400px;
+    margin:120px auto;
+    background:white;
+    padding:30px;
+    border-radius:16px;
+    box-shadow:0 10px 25px rgba(0,0,0,.1);
+}
+.login-container h2{
+    margin-bottom:20px;
+    color:#0b2540;
+}
+.login-container input{
+    width:100%;
+    padding:12px;
+    border:1px solid #dce3e8;
+    border-radius:10px;
+    margin-bottom:12px;
+}
+.login-container button{
+    width:100%;
+    padding:12px;
+    border:0;
+    background:#00cfe6;
+    color:white;
+    font-size:17px;
+    border-radius:10px;
+    cursor:pointer;
+}
+#erro{margin-top:10px;color:red;text-align:center;}
+</style>
+</head>
+<body>
+
+<div class="login-container">
+    <h2>Entrar no Sistema</h2>
+
+    <input id="email" type="email" placeholder="E-mail">
+    <input id="senha" type="password" placeholder="Senha">
+
+    <button onclick="logar()">Entrar</button>
+
+    <p id="erro"></p>
+</div>
+
+<script>
+    function logar(){
+        const email = document.getElementById("email").value;
+        const senha = document.getElementById("senha").value;
+
+        fetch("/api/login", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({email, senha})
+        })
+        .then(res => res.json())
+        .then(data => {
+            if(data.token){
+                localStorage.setItem("token", data.token);
+                window.location.href = "index.html";
+            } else {
+                document.getElementById("erro").innerText = data.error || "Erro ao logar.";
+            }
+        })
+        .catch(err => {
+            document.getElementById("erro").innerText = "Erro ao conectar ao servidor.";
+        });
+    }
+</script>
+
+</body>
+</html>
